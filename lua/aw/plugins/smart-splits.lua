@@ -1,11 +1,19 @@
 return {
   "mrjones2014/smart-splits.nvim",
-  version = ">=1.0.0",
+  version = "^3",
   lazy = false,
+  dependencies = {
+    -- v3 moved multiplexer support out of core; this needs the matching WezTerm
+    -- plugin in ~/.config/wezterm/plugins.lua (smart-splits-nvim/backend-wezterm)
+    { "smart-splits-nvim/backend-wezterm", opts = {} },
+  },
   config = function()
     require("smart-splits").setup({
-      default_amount = 3,
-      at_edge = "wrap",
+      resize = { amount = 3 },
+      -- only applies inside Neovim; crossing into WezTerm panes follows the
+      -- WezTerm plugin's own at_edge
+      move = { at_edge = "wrap" },
+      mux = { backend = "smart-splits-backend-wezterm" },
       ignored_buftypes = { "nofile", "quickfix", "prompt" },
       ignored_filetypes = { "NvimTree", "neo-tree" },
     })

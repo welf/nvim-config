@@ -16,7 +16,6 @@ return {
       -- Automatically show version hints in Cargo.toml
       smart_insert = true,
       insert_closing_quote = true,
-      avoid_prerelease = true,
       autoload = true,
       autoupdate = true,
       loading_indicator = true,

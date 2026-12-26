@@ -293,6 +293,10 @@ return {
     mason_lspconfig.setup({
       ensure_installed = ensure_installed,
       automatic_installation = true, -- Automatically install servers when opening relevant files
+      -- dprint is installed only as conform's markdown formatter; don't also
+      -- start it as an LSP, or it attaches to toml/json/etc. and demands a
+      -- per-project `dprint init` on every format-on-save.
+      automatic_enable = { exclude = { "dprint" } },
       handlers = {
         -- ─────────────────────────────────────────────────────────────────────────────────────────────
         --                                  DEFAULT HANDLER

@@ -8,19 +8,13 @@ return {
   "folke/trouble.nvim",
   dependencies = {
     "nvim-tree/nvim-web-devicons",
-    "https://git.sr.ht/~whynothugo/lsp_lines.nvim", -- Better error display
   },
 
   config = function()
-    -- =======================================================================
-    -- LSP LINES SETUP (better error visualization)
-    -- =======================================================================
-    require("lsp_lines").setup()
-
-    -- Disable virtual_text since we're using lsp_lines
+    -- Disable virtual_text since we're using native virtual_lines
     vim.diagnostic.config({
       virtual_text = false,
-      virtual_lines = { highlight_whole_line = false },
+      virtual_lines = true,
       signs = true,
       underline = true,
       update_in_insert = false,
@@ -301,9 +295,7 @@ return {
     end, { desc = "Document diagnostics" })
 
     -- LSP lines toggle (global)
-    map("n", "<leader>rel", function()
-      require("lsp_lines").toggle()
-    end, { desc = "Toggle LSP lines" })
+    map("n", "<leader>rel", require("aw.core.virtual-lines").toggle, { desc = "Toggle LSP lines" })
 
     -- =======================================================================
     -- AUTOCOMMANDS
@@ -347,10 +339,7 @@ return {
       callback = function()
         -- Enable more detailed diagnostics for Rust
         vim.diagnostic.config({
-          virtual_lines = {
-            highlight_whole_line = false,
-            only_current_line = false,
-          },
+          virtual_lines = true,
           float = {
             show_header = true,
             source = true,

@@ -13,6 +13,7 @@ return {
       { "<leader>c", group = "[C]ode actions", icon = { icon = "🔧 ", hl = "Constant" } },
       { "<leader>e", desc = "Toggle NeoTree [e]xplorer", icon = { icon = "🌳 ", hl = "Constant" } },
       { "<leader>E", group = "[E]lixir actions", mode = { "n", "v" }, icon = { icon = "💧 ", hl = "Constant" } },
+      { "<leader>L", group = "[L]ean", icon = { icon = "∀ ", hl = "Constant" } },
       { "<leader>g", group = "[G]it Actions", mode = { "n", "v" }, icon = { icon = " ", hl = "Constant" } },
       { "<leader>i", group = "[I]nspect", icon = { icon = "👁 ", hl = "Constant" } },
       { "<leader>m", group = "[M]arks", icon = { icon = "〽️ ", hl = "Constant" } },

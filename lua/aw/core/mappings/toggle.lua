@@ -38,8 +38,8 @@ map("n", lsp_prefix .. "i", ":LspInfo<CR>", { desc = "Show LSP [i]nfo" })
 map("n", toggle_prefix .. "E", require("lsp-endhints").toggle, { desc = "[t]oggle inlay [E]nd hints" })
 map("v", toggle_prefix .. "E", require("lsp-endhints").toggle, { desc = "[t]oggle inlay [E]nd hints" })
 
--- Toggle lsp_lines plugin on and off
-map("n", toggle_prefix .. "l", require("lsp_lines").toggle, { desc = "[t]oggle [l]sp lines" })
+-- Toggle native diagnostic virtual lines on and off
+map("n", toggle_prefix .. "l", require("aw.core.virtual-lines").toggle, { desc = "[t]oggle [l]sp lines" })
 
 -- Toggle colorizer
 map("n", toggle_prefix .. "c", function()
