@@ -34,7 +34,7 @@ return {
       -- Must return {} (not nil) so get_node_text's table.concat stays safe.
       local original_get_text = vim.api.nvim_buf_get_text
       vim.api.nvim_buf_get_text = function(buffer, start_row, start_col, end_row, end_col, opts)
-        local ok, result = pcall(original_get_text, buffer, start_row, start_col, end_row, end_col, opts)
+        local ok, result = pcall(original_get_text, buffer, start_row, start_col, end_row, end_col, opts or {})
         if not ok and (result:match("Index out of bounds") or result:match("out of range")) then
           return {}
         elseif not ok then
